@@ -17,7 +17,7 @@ export const en = {
     contact: "Contact",
     openMenu: "Open menu",
     closeMenu: "Close menu",
-    switchLanguage: "Tiếng Việt",
+    language: "Language",
   },
   hero: {
     title: "Hanoi Lucky Chess Club",

@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { hasLocale, LOCALE_COOKIE } from "@/lib/i18n";
 
 /**
- * Sends URLs without a language to /vi or /en: the visitor's own earlier
+ * Sends URLs without a language to one that has it: the visitor's own earlier
  * choice first, then the browser's languages, then English.
  */
 export function proxy(request: NextRequest) {

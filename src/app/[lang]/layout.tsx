@@ -9,7 +9,7 @@ import "../globals.css";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import share from "@/images/share.jpg";
-import { getDictionary, hasLocale, locales } from "@/lib/i18n";
+import { getDictionary, hasLocale, intlLocale, locales } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
 export const generateStaticParams = () => locales.map((lang) => ({ lang }));
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
       siteName: site.name,
       title: meta.title,
       description: meta.description,
-      locale: lang === "vi" ? "vi_VN" : "en_GB",
+      locale: intlLocale[lang].replace("-", "_"),
       images: [{ url: share.src, width: share.width, height: share.height }],
     },
     twitter: { card: "summary_large_image" },

@@ -19,7 +19,7 @@ export const vi: Dictionary = {
     contact: "Liên hệ",
     openMenu: "Mở menu",
     closeMenu: "Đóng menu",
-    switchLanguage: "English",
+    language: "Ngôn ngữ",
   },
   hero: {
     title: "Hanoi Lucky Chess Club",
