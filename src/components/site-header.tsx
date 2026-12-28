@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { CaretDown, Check, List, X } from "@phosphor-icons/react";
 import type { Dictionary } from "@/dictionaries/en";
 import { LOCALE_COOKIE, type Locale, localeNames, locales } from "@/lib/i18n";
+import { Flag } from "./flag";
 import { Logo } from "./logo";
 
 export function SiteHeader({ lang, t }: { lang: Locale; t: Dictionary["nav"] }) {
@@ -85,8 +86,9 @@ export function SiteHeader({ lang, t }: { lang: Locale; t: Dictionary["nav"] }) 
             className="flex min-h-11 items-center gap-2 rounded-md px-3 font-semibold ring-1 ring-white/60 transition-colors ring-inset hover:bg-white hover:text-ink"
           >
             <span className="sr-only">{t.language}: </span>
-            <span className="max-[24rem]:sr-only">{localeNames[lang]}</span>
-            <span aria-hidden="true" className="uppercase min-[24rem]:hidden">
+            <Flag locale={lang} />
+            <span className="max-[28rem]:sr-only">{localeNames[lang]}</span>
+            <span aria-hidden="true" className="uppercase max-[22rem]:hidden min-[28rem]:hidden">
               {lang}
             </span>
             <CaretDown
@@ -111,10 +113,11 @@ export function SiteHeader({ lang, t }: { lang: Locale; t: Dictionary["nav"] }) 
                     document.cookie = `${LOCALE_COOKIE}=${locale}; path=/; max-age=31536000; samesite=lax`;
                     setOpen(null);
                   }}
-                  className="flex min-h-11 items-center justify-between rounded-sm px-3 font-medium hover:bg-celadon aria-[current=true]:font-bold"
+                  className="flex min-h-11 items-center gap-3 rounded-sm px-3 font-medium hover:bg-celadon aria-[current=true]:font-bold"
                 >
+                  <Flag locale={locale} />
                   {localeNames[locale]}
-                  {locale === lang && <Check size={18} weight="bold" aria-hidden />}
+                  {locale === lang && <Check size={18} weight="bold" aria-hidden className="ml-auto" />}
                 </Link>
               </li>
             ))}
