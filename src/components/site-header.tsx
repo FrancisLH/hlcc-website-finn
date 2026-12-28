@@ -30,7 +30,7 @@ export function SiteHeader({ lang, t }: { lang: Locale; t: Dictionary["nav"] }) 
   ];
 
   return (
-    <header className="sticky top-0 z-20 bg-ochre">
+    <header className="sticky top-0 z-20 bg-shutter-deep text-white">
       <div className="wrap flex min-h-18 items-center gap-6">
         <Link
           href={`/${lang}`}
@@ -47,7 +47,7 @@ export function SiteHeader({ lang, t }: { lang: Locale; t: Dictionary["nav"] }) 
         <nav
           id="site-nav"
           aria-label={t.label}
-          className={`${open ? "block" : "hidden"} absolute inset-x-0 top-full bg-ochre pb-6 shadow-[0_1.5rem_2rem_-1rem_rgb(12_42_31/0.35)] lg:static lg:block lg:pb-0 lg:shadow-none`}
+          className={`${open ? "block" : "hidden"} absolute inset-x-0 top-full bg-shutter-deep pb-6 shadow-[0_1.5rem_2rem_-1rem_rgb(12_42_31/0.35)] lg:static lg:block lg:pb-0 lg:shadow-none`}
         >
           <ul className="wrap lg:flex lg:gap-1 lg:px-0">
             {links.map((link) => (
@@ -56,7 +56,7 @@ export function SiteHeader({ lang, t }: { lang: Locale; t: Dictionary["nav"] }) 
                   href={link.href}
                   onClick={() => setOpen(false)}
                   aria-current={pathname === link.href ? "page" : undefined}
-                  className="flex min-h-12 items-center rounded-md text-lg font-medium underline-offset-8 hover:underline aria-[current=page]:underline aria-[current=page]:decoration-3 lg:min-h-11 lg:px-3 lg:text-base"
+                  className="flex min-h-12 items-center rounded-md text-lg font-medium underline-offset-8 hover:underline aria-[current=page]:underline aria-[current=page]:decoration-ochre aria-[current=page]:decoration-3 lg:min-h-11 lg:px-3 lg:text-base"
                 >
                   {link.label}
                 </Link>
@@ -69,7 +69,7 @@ export function SiteHeader({ lang, t }: { lang: Locale; t: Dictionary["nav"] }) 
           href={otherPath}
           hrefLang={other}
           lang={other}
-          className="flex min-h-11 items-center rounded-md px-3 font-semibold ring-2 ring-ink transition-colors ring-inset hover:bg-ink hover:text-white"
+          className="flex min-h-11 items-center rounded-md px-3 font-semibold ring-1 ring-white/60 transition-colors ring-inset hover:bg-white hover:text-ink"
         >
           {t.switchLanguage}
         </Link>

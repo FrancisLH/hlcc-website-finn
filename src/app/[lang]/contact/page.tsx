@@ -34,9 +34,9 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
 
   return (
     <>
-      <section className="bg-ochre">
+      <section className="bg-shutter-deep text-white">
         <div className="wrap grid items-end gap-x-16 gap-y-6 pt-8 pb-14 lg:grid-cols-2 lg:pt-12 lg:pb-20">
-          <h1 className="font-display text-hero font-extrabold text-shutter">{t.contact.title}</h1>
+          <h1 className="font-display text-hero font-extrabold text-ochre">{t.contact.title}</h1>
           <div>
             <p className="mb-6 max-w-[58ch] text-lg">{t.contact.text}</p>
             <GroupButtons t={t.join} />
@@ -72,11 +72,11 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
                       <Phone size={20} weight="fill" aria-hidden />
                       {t.contact.call}
                     </a>
-                    <a href={`https://wa.me/${host.phone}`} className="btn ring-2 ring-ink ring-inset hover:bg-ink hover:text-white">
+                    <a href={`https://wa.me/${host.phone}`} className="btn ring-1 ring-ink ring-inset hover:bg-ink hover:text-white">
                       <WhatsappLogo size={20} weight="fill" aria-hidden />
                       WhatsApp
                     </a>
-                    <a href={`https://zalo.me/${host.phone}`} className="btn ring-2 ring-ink ring-inset hover:bg-ink hover:text-white">
+                    <a href={`https://zalo.me/${host.phone}`} className="btn ring-1 ring-ink ring-inset hover:bg-ink hover:text-white">
                       <ChatCircleDots size={20} weight="fill" aria-hidden />
                       Zalo
                     </a>

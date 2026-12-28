@@ -16,7 +16,7 @@ function Dial({ start, end, dark }: { start: number; end: number; dark: boolean 
 
   return (
     <svg viewBox="0 0 100 100" aria-hidden="true" className="w-full max-w-56">
-      <circle cx="50" cy="50" r="48" className={dark ? "fill-ink" : "fill-white"} />
+      <circle cx="50" cy="50" r="48" className={dark ? "fill-shutter-deep" : "fill-white"} />
       <path d={`M50 50L${x1} ${y1}A36 36 0 0 1 ${x2} ${y2}z`} className="fill-ochre" />
       {Array.from({ length: 12 }, (_, h) => {
         const [ax, ay] = point(h, 44);
@@ -39,7 +39,7 @@ export function ChessClock({ t }: { t: Dictionary["schedule"] }) {
         return (
           <section
             key={s.id}
-            className={`row-span-4 grid grid-rows-subgrid p-4 sm:p-8 ${dark ? "bg-night text-white" : "bg-ochre"}`}
+            className={`row-span-4 grid grid-rows-subgrid p-4 sm:p-8 ${dark ? "bg-shutter text-white" : "bg-ochre"}`}
           >
             <Dial start={s.start} end={s.end} dark={dark} />
               <h3 className="mt-5 self-end font-display text-2xl leading-tight font-bold sm:text-3xl">{t[s.id].name}</h3>

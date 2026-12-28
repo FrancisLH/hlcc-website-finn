@@ -82,14 +82,14 @@ export function GameBoard({ t }: { t: Dictionary["board"] }) {
   };
 
   const control =
-    "grid size-12 place-items-center rounded-md transition-colors hover:bg-ochre-deep disabled:opacity-35 disabled:hover:bg-transparent";
+    "grid size-12 place-items-center rounded-md transition-colors hover:bg-shutter disabled:opacity-35 disabled:hover:bg-transparent";
 
   return (
     <figure className="w-full max-w-xl lg:max-w-none">
       <div
         role="img"
         aria-label={`${t.label}: ${moveText}`}
-        className="relative aspect-square overflow-hidden bg-celadon ring-8 ring-shutter-deep"
+        className="relative aspect-square overflow-hidden bg-celadon ring-8 ring-shutter"
       >
         <svg viewBox="0 0 8 8" aria-hidden="true" className="absolute inset-0 size-full">
           {Array.from({ length: 32 }, (_, i) => {
@@ -127,7 +127,7 @@ export function GameBoard({ t }: { t: Dictionary["board"] }) {
       </div>
 
       <div className="mt-5 flex flex-wrap items-center gap-1">
-        <button type="button" onClick={togglePlay} className="btn mr-1 whitespace-nowrap bg-shutter text-white hover:bg-shutter-deep">
+        <button type="button" onClick={togglePlay} className="btn mr-1 whitespace-nowrap ring-1 ring-white/60 ring-inset hover:bg-white hover:text-ink">
           {playing ? <Pause size={20} weight="fill" /> : <Play size={20} weight="fill" />}
           {playing ? t.pause : atEnd ? t.replay : t.play}
         </button>
@@ -146,7 +146,7 @@ export function GameBoard({ t }: { t: Dictionary["board"] }) {
       </div>
 
       <figcaption className="mt-4">
-        <p className="font-display text-2xl leading-tight font-bold">
+        <p className="font-display text-2xl leading-tight font-bold text-ochre">
           <q className="[quotes:none]">{t.quote}</q> {t.author}
         </p>
         <p className="mt-1 max-w-[52ch]">{t.story}</p>

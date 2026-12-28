@@ -52,21 +52,21 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
 
-      <section className="bg-ochre">
+      <section className="bg-shutter-deep text-white">
         <div className="wrap grid gap-x-16 gap-y-12 pt-8 pb-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:pt-12 lg:pb-20">
           <div className="flex flex-col items-start lg:justify-between lg:gap-12">
             <div>
-              <h1 className="font-display text-hero font-extrabold text-shutter">{t.hero.title}</h1>
+              <h1 lang="en" className="font-display text-hero font-extrabold text-ochre">{t.hero.title}</h1>
               <p className="mt-6 max-w-[42ch] text-lg sm:text-xl sm:leading-relaxed">{t.hero.lead}</p>
             </div>
             <div className="mt-8 lg:mt-0">
               <NextMeetup lang={lang} t={t.hero} />
               <div className="mt-5 flex flex-wrap gap-3">
-                <a href={mapLinks.directions} className="btn bg-shutter text-white hover:bg-shutter-deep">
+                <a href={mapLinks.directions} className="btn bg-ochre text-ink hover:bg-white">
                   <NavigationArrow size={20} weight="fill" aria-hidden />
                   {t.hero.directions}
                 </a>
-                <a href="#schedule" className="btn ring-2 ring-ink ring-inset hover:bg-ink hover:text-white">
+                <a href="#schedule" className="btn ring-1 ring-white/60 ring-inset hover:bg-white hover:text-ink">
                   {t.hero.schedule}
                 </a>
               </div>
@@ -101,7 +101,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
               <p className="mt-3 max-w-[60ch] text-ink-soft">{t.schedule.tet}</p>
               <a
                 href={`/${lang}/calendar.ics`}
-                className="btn mt-5 ring-2 ring-ink ring-inset hover:bg-ink hover:text-white"
+                className="btn mt-5 ring-1 ring-ink ring-inset hover:bg-ink hover:text-white"
               >
                 <CalendarPlus size={22} weight="bold" aria-hidden />
                 {t.schedule.calendar}
@@ -123,7 +123,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
                   <NavigationArrow size={20} weight="fill" aria-hidden />
                   {t.schedule.directions}
                 </a>
-                <a href={mapLinks.open} className="btn ring-2 ring-ink ring-inset hover:bg-ink hover:text-white">
+                <a href={mapLinks.open} className="btn ring-1 ring-ink ring-inset hover:bg-ink hover:text-white">
                   <ArrowSquareOut size={20} weight="bold" aria-hidden />
                   {t.schedule.openMap}
                 </a>
@@ -176,12 +176,12 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
-      <section className="bg-shutter py-20 text-white lg:py-28">
+      <section className="bg-shutter-deep py-20 text-white lg:py-28">
         <div className="wrap grid items-end gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
           <h2 className="font-display text-hero font-extrabold text-ochre">{t.join.title}</h2>
           <div>
             <p className="mb-7 max-w-[50ch] text-lg">{t.join.text}</p>
-            <GroupButtons t={t.join} onDark />
+            <GroupButtons t={t.join} />
           </div>
         </div>
       </section>

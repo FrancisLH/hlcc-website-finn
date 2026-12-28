@@ -1,19 +1,17 @@
 @import "tailwindcss";
 
-/* Hanoi street palette: ochre walls, green shutters, white plaster. */
+/* Lacquered shutter green leads, faded wall yellow is the only accent. */
 @theme {
   --color-*: initial;
   --color-white: #ffffff;
-  --color-ochre: #f2b93b;
-  --color-ochre-deep: #dd9a14;
-  --color-shutter: #17503c;
-  --color-shutter-deep: #0f3d2d;
-  --color-jade: #4f9a76;
-  --color-celadon: #cfe0d3;
-  --color-plaster: #f3f7f3;
-  --color-ink: #0c2a1f;
-  --color-ink-soft: #3b5449;
-  --color-night: #22335c;
+  --color-ochre: #ecc872;
+  --color-shutter: #1c4a3a;
+  --color-shutter-deep: #12352a;
+  --color-jade: #7fa48e;
+  --color-celadon: #e2eae3;
+  --color-plaster: #f7f9f6;
+  --color-ink: #10271f;
+  --color-ink-soft: #4a5f55;
 
   --font-display: "Phudu Variable", "Be Vietnam Pro", sans-serif;
   --font-sans: "Be Vietnam Pro", system-ui, sans-serif;

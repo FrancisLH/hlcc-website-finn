@@ -14,7 +14,7 @@ import { site } from "@/lib/site";
 
 export const generateStaticParams = () => locales.map((lang) => ({ lang }));
 
-export const viewport: Viewport = { themeColor: "#f2b93b" };
+export const viewport: Viewport = { themeColor: "#12352a" };
 
 export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
