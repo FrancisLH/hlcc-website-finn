@@ -45,7 +45,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
         <div className="tile-band" />
       </section>
 
-      <section className="wrap py-20 lg:py-28">
+      <section className="wrap py-14 sm:py-20 lg:py-28">
         <h2 className="title">{t.contact.hosts}</h2>
         <ul className="mt-10 grid gap-12 lg:grid-cols-2 lg:gap-16">
           {site.hosts.map((host) => (
@@ -67,7 +67,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
                   {host.email}
                 </a>
                 {host.phone && (
-                  <div className="mt-2 flex flex-wrap gap-2">
+                  <div className="btn-row mt-2">
                     <a href={`tel:+${host.phone}`} className="btn bg-shutter text-white hover:bg-shutter-deep">
                       <Phone size={20} weight="fill" aria-hidden />
                       {t.contact.call}
@@ -88,13 +88,13 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
         </ul>
       </section>
 
-      <section className="bg-celadon py-16">
+      <section className="bg-celadon py-14 sm:py-16">
         <div className="wrap flex flex-wrap items-center justify-between gap-x-16 gap-y-6">
           <div>
             <h2 className="title">{t.contact.visitTitle}</h2>
             <p className="mt-3 max-w-[60ch] text-lg">{t.contact.visit}</p>
           </div>
-          <a href={mapLinks.directions} className="btn bg-shutter text-white hover:bg-shutter-deep">
+          <a href={mapLinks.directions} className="btn w-full bg-shutter text-white hover:bg-shutter-deep sm:w-auto">
             <NavigationArrow size={20} weight="fill" aria-hidden />
             {t.schedule.directions}
           </a>

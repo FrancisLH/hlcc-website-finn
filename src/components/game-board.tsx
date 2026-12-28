@@ -82,10 +82,10 @@ export function GameBoard({ t }: { t: Dictionary["board"] }) {
   };
 
   const control =
-    "grid size-12 place-items-center rounded-md transition-colors hover:bg-shutter disabled:opacity-35 disabled:hover:bg-transparent";
+    "grid size-12 place-items-center rounded-md transition-colors hover:bg-shutter active:bg-shutter disabled:opacity-35 disabled:hover:bg-transparent";
 
   return (
-    <figure className="w-full max-w-xl lg:max-w-none">
+    <figure className="@container w-full max-w-[max(18rem,min(36rem,100svh-11.5rem))] md:justify-self-end">
       <div
         role="img"
         aria-label={`${t.label}: ${moveText}`}
@@ -126,21 +126,27 @@ export function GameBoard({ t }: { t: Dictionary["board"] }) {
         })}
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center gap-1">
-        <button type="button" onClick={togglePlay} className="btn mr-1 whitespace-nowrap ring-1 ring-white/60 ring-inset hover:bg-white hover:text-ink">
+      <div className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-3">
+        <button
+          type="button"
+          onClick={togglePlay}
+          className="btn order-last w-full whitespace-nowrap ring-1 ring-white/60 ring-inset hover:bg-white hover:text-ink @[25rem]:order-none @[25rem]:w-auto"
+        >
           {playing ? <Pause size={20} weight="fill" /> : <Play size={20} weight="fill" />}
           {playing ? t.pause : atEnd ? t.replay : t.play}
         </button>
-        <button type="button" aria-label={t.start} disabled={ply === 0} onClick={() => goTo(0)} className={control}>
-          <SkipBack size={22} weight="fill" />
-        </button>
-        <button type="button" aria-label={t.back} disabled={ply === 0} onClick={() => goTo(ply - 1)} className={control}>
-          <CaretLeft size={24} weight="bold" />
-        </button>
-        <button type="button" aria-label={t.forward} disabled={atEnd} onClick={() => goTo(ply + 1)} className={control}>
-          <CaretRight size={24} weight="bold" />
-        </button>
-        <p aria-live={playing ? "off" : "polite"} className="w-full pt-1 font-semibold tabular-nums sm:ml-auto sm:w-auto sm:pt-0">
+        <div className="-ml-3 flex @[25rem]:ml-0">
+          <button type="button" aria-label={t.start} disabled={ply === 0} onClick={() => goTo(0)} className={control}>
+            <SkipBack size={22} weight="fill" />
+          </button>
+          <button type="button" aria-label={t.back} disabled={ply === 0} onClick={() => goTo(ply - 1)} className={control}>
+            <CaretLeft size={24} weight="bold" />
+          </button>
+          <button type="button" aria-label={t.forward} disabled={atEnd} onClick={() => goTo(ply + 1)} className={control}>
+            <CaretRight size={24} weight="bold" />
+          </button>
+        </div>
+        <p aria-live={playing ? "off" : "polite"} className="ml-auto text-right leading-tight font-semibold tabular-nums">
           {moveText}
         </p>
       </div>

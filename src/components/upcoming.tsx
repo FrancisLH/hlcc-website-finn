@@ -42,7 +42,7 @@ export function NextMeetup({ lang, t }: { lang: Locale; t: Dictionary["hero"] })
   return (
     <p className="text-lg leading-snug">
       {live ? t.now : t.next}
-      <strong className="block font-display text-3xl leading-tight font-bold sm:text-4xl">
+      <strong className="block font-display text-[clamp(1.375rem,7.4vw,1.875rem)] leading-tight font-bold lg:text-4xl">
         {!next
           ? t.fallback
           : live

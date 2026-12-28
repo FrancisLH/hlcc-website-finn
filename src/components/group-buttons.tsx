@@ -4,7 +4,7 @@ import { groupLinks } from "@/lib/site";
 
 export function GroupButtons({ t }: { t: Dictionary["join"] }) {
   return (
-    <div className="flex flex-wrap gap-3">
+    <div className="btn-row">
       <a
         href={groupLinks.zalo}
         className="btn bg-ochre text-ink hover:bg-white"

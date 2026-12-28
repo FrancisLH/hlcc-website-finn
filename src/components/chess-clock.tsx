@@ -33,23 +33,25 @@ function Dial({ start, end, dark }: { start: number; end: number; dark: boolean 
 /** The two weekly sessions as the two faces of a chess clock. */
 export function ChessClock({ t }: { t: Dictionary["schedule"] }) {
   return (
-    <div className="grid grid-cols-2 grid-rows-[auto_auto_auto_1fr] overflow-hidden rounded-xl">
-      {weekly.map((s) => {
-        const dark = s.id === "friday";
-        return (
-          <section
-            key={s.id}
-            className={`row-span-4 grid grid-rows-subgrid p-4 sm:p-8 ${dark ? "bg-shutter text-white" : "bg-ochre"}`}
-          >
-            <Dial start={s.start} end={s.end} dark={dark} />
-              <h3 className="mt-5 self-end font-display text-2xl leading-tight font-bold sm:text-3xl">{t[s.id].name}</h3>
-              <p className="text-lg font-semibold tabular-nums sm:text-xl">
-                {clock(s.start)} – {clock(s.end)}
-              </p>
-              <p className="mt-2 max-w-[32ch] leading-normal">{t[s.id].text}</p>
-          </section>
-        );
-      })}
+    <div className="@container">
+      <div className="grid grid-cols-2 grid-rows-[auto_auto_auto_1fr] overflow-hidden rounded-xl">
+        {weekly.map((s) => {
+          const dark = s.id === "friday";
+          return (
+            <section
+              key={s.id}
+              className={`row-span-4 grid grid-rows-subgrid px-[4vw] py-5 sm:p-8 ${dark ? "bg-shutter text-white" : "bg-ochre"}`}
+            >
+              <Dial start={s.start} end={s.end} dark={dark} />
+                <h3 className="mt-5 self-end font-display text-[clamp(1.125rem,5.2cqi,1.875rem)] leading-tight font-bold">{t[s.id].name}</h3>
+                <p className="text-[clamp(0.9375rem,4.6vw,1.25rem)] font-semibold whitespace-nowrap tabular-nums">
+                  {clock(s.start)} – {clock(s.end)}
+                </p>
+                <p className="mt-2 max-w-[32ch] leading-normal">{t[s.id].text}</p>
+            </section>
+          );
+        })}
+      </div>
     </div>
   );
 }

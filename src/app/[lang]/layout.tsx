@@ -14,7 +14,7 @@ import { site } from "@/lib/site";
 
 export const generateStaticParams = () => locales.map((lang) => ({ lang }));
 
-export const viewport: Viewport = { themeColor: "#12352a" };
+export const viewport: Viewport = { themeColor: "#12352a", viewportFit: "cover" };
 
 export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
@@ -51,7 +51,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
           {t.nav.skip}
         </a>
         <SiteHeader lang={lang} t={t.nav} />
-        <main id="content" tabIndex={-1} className="flex-1 outline-none">
+        <main id="content" tabIndex={-1} className="flex-1 overflow-x-clip outline-none">
           {children}
         </main>
         <SiteFooter t={t.footer} />

@@ -53,15 +53,15 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       />
 
       <section className="bg-shutter-deep text-white">
-        <div className="wrap grid gap-x-16 gap-y-12 pt-8 pb-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:pt-12 lg:pb-20">
-          <div className="flex flex-col items-start lg:justify-between lg:gap-12">
+        <div className="wrap grid gap-x-10 gap-y-12 pt-8 pb-14 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-x-16 lg:pt-12 lg:pb-20 short:pt-4">
+          <div className="@container flex flex-col gap-8 lg:tall:justify-between">
             <div>
-              <h1 lang="en" className="font-display text-hero font-extrabold text-ochre">{t.hero.title}</h1>
-              <p className="mt-6 max-w-[42ch] text-lg sm:text-xl sm:leading-relaxed">{t.hero.lead}</p>
+              <h1 lang="en" className="font-display text-hero font-extrabold text-ochre md:text-[clamp(3rem,min(21cqi,15svh),7.5rem)]/[0.92]">{t.hero.title}</h1>
+              <p className="mt-6 max-w-[42ch] text-lg lg:text-xl lg:leading-relaxed short:mt-4">{t.hero.lead}</p>
             </div>
-            <div className="mt-8 lg:mt-0">
+            <div>
               <NextMeetup lang={lang} t={t.hero} />
-              <div className="mt-5 flex flex-wrap gap-3">
+              <div className="btn-row mt-5">
                 <a href={mapLinks.directions} className="btn bg-ochre text-ink hover:bg-white">
                   <NavigationArrow size={20} weight="fill" aria-hidden />
                   {t.hero.directions}
@@ -77,18 +77,18 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         <div className="tile-band" />
       </section>
 
-      <section className="wrap grid items-end gap-8 py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] lg:gap-12 lg:py-28">
+      <section className="wrap grid items-end gap-8 py-14 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] lg:gap-12 lg:py-28">
         <h2 className="title text-wrap">{t.photos.title}</h2>
         <Image
           src={clubTable}
           alt={t.photos.table}
           placeholder="blur"
-          sizes="(min-width: 1024px) 840px, 100vw"
-          className="w-full rounded-md"
+          sizes="(min-width: 1024px) 66vw, (min-width: 640px) 100vw, 150vw"
+          className="w-full rounded-md max-sm:mx-[calc(50%-50vw)] max-sm:aspect-4/3 max-sm:w-screen max-sm:max-w-none max-sm:rounded-none max-sm:object-cover max-sm:object-[41%_50%]"
         />
       </section>
 
-      <section id="schedule" className="bg-white py-20 lg:py-28">
+      <section id="schedule" className="bg-white py-14 sm:py-20 lg:py-28">
         <div className="wrap">
           <h2 className="title">{t.schedule.title}</h2>
           <p className="mt-4 text-lg sm:text-xl">{t.schedule.walkIn}</p>
@@ -116,9 +116,9 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
                 title={t.schedule.mapTitle}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="mt-6 min-h-88 w-full flex-1 rounded-md bg-celadon"
+                className="mt-6 min-h-80 w-full short:min-h-60 flex-1 rounded-md bg-celadon"
               />
-              <div className="mt-5 flex flex-wrap gap-3">
+              <div className="btn-row mt-5">
                 <a href={mapLinks.directions} className="btn bg-shutter text-white hover:bg-shutter-deep">
                   <NavigationArrow size={20} weight="fill" aria-hidden />
                   {t.schedule.directions}
@@ -133,18 +133,18 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
-      <section id="expect" className="wrap grid gap-x-16 gap-y-10 py-20 lg:grid-cols-[minmax(0,26.5rem)_minmax(0,1fr)] lg:py-28">
-        <div className="lg:sticky lg:top-28 lg:self-start">
+      <section id="expect" className="wrap grid gap-x-16 gap-y-8 py-14 sm:py-20 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-x-10 lg:gap-x-16 lg:py-28">
+        <div className="md:sticky md:top-28 md:self-start short:static">
           <h2 className="title">{t.expect.title}</h2>
           <Image
             src={longTable}
             alt={t.expect.photo}
             placeholder="blur"
-            sizes="424px"
-            className="mt-8 w-full max-w-106 rounded-md"
+            sizes="(min-width: 768px) 40vw, 100vw"
+            className="mt-8 w-full rounded-md sm:max-md:max-w-106"
           />
         </div>
-        <div className="space-y-10 lg:pt-2">
+        <div className="space-y-8 sm:space-y-10 lg:pt-2">
           {t.expect.items.map((item) => (
             <section key={item.title}>
               <h3 className="font-display text-2xl leading-tight font-bold text-shutter sm:text-3xl">{item.title}</h3>
@@ -154,12 +154,12 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
-      <section id="faq" className="bg-celadon py-20 lg:py-28">
+      <section id="faq" className="bg-celadon py-14 sm:py-20 lg:py-28">
         <div className="wrap grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
           <h2 className="title">{t.faq.title}</h2>
           <div className="border-y-2 border-ink">
             {t.faq.items.map((item) => (
-              <details key={item.q} name="faq" className="faq group border-ink/25 not-first:border-t">
+              <details key={item.q} className="faq group border-ink/25 not-first:border-t">
                 <summary className="flex min-h-14 list-none items-center justify-between gap-4 py-3 text-lg leading-snug font-semibold underline-offset-4 hover:underline [&::-webkit-details-marker]:hidden">
                   {item.q}
                   <CaretDown
@@ -176,7 +176,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
-      <section className="bg-shutter-deep py-20 text-white lg:py-28">
+      <section className="bg-shutter-deep py-14 sm:py-20 text-white lg:py-28">
         <div className="wrap grid items-end gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
           <h2 className="font-display text-hero font-extrabold text-ochre">{t.join.title}</h2>
           <div>
