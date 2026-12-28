@@ -1,0 +1,90 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { List, X } from "@phosphor-icons/react";
+import type { Dictionary } from "@/dictionaries/en";
+import type { Locale } from "@/lib/i18n";
+import { Logo } from "./logo";
+
+export function SiteHeader({ lang, t }: { lang: Locale; t: Dictionary["nav"] }) {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  const other: Locale = lang === "en" ? "vi" : "en";
+  const otherPath = pathname.replace(/^\/[^/]+/, `/${other}`);
+  const links = [
+    { href: `/${lang}`, label: t.home },
+    { href: `/${lang}#schedule`, label: t.schedule },
+    { href: `/${lang}#expect`, label: t.expect },
+    { href: `/${lang}#faq`, label: t.faq },
+    { href: `/${lang}/contact`, label: t.contact },
+  ];
+
+  return (
+    <header className="sticky top-0 z-20 bg-ochre">
+      <div className="wrap flex min-h-18 items-center gap-6">
+        <Link
+          href={`/${lang}`}
+          className="mr-auto flex min-h-11 items-center gap-3 font-display text-lg leading-none font-bold"
+        >
+          <Logo className="size-11" />
+          <span>
+            Hanoi Lucky
+            <br />
+            Chess Club
+          </span>
+        </Link>
+
+        <nav
+          id="site-nav"
+          aria-label={t.label}
+          className={`${open ? "block" : "hidden"} absolute inset-x-0 top-full bg-ochre pb-6 shadow-[0_1.5rem_2rem_-1rem_rgb(12_42_31/0.35)] lg:static lg:block lg:pb-0 lg:shadow-none`}
+        >
+          <ul className="wrap lg:flex lg:gap-1 lg:px-0">
+            {links.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  aria-current={pathname === link.href ? "page" : undefined}
+                  className="flex min-h-12 items-center rounded-md text-lg font-medium underline-offset-8 hover:underline aria-[current=page]:underline aria-[current=page]:decoration-3 lg:min-h-11 lg:px-3 lg:text-base"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <Link
+          href={otherPath}
+          hrefLang={other}
+          lang={other}
+          className="flex min-h-11 items-center rounded-md px-3 font-semibold ring-2 ring-ink transition-colors ring-inset hover:bg-ink hover:text-white"
+        >
+          {t.switchLanguage}
+        </Link>
+
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls="site-nav"
+          aria-label={open ? t.closeMenu : t.openMenu}
+          onClick={() => setOpen((v) => !v)}
+          className="-mr-2 grid size-11 place-items-center rounded-md lg:hidden"
+        >
+          {open ? <X size={26} weight="bold" /> : <List size={26} weight="bold" />}
+        </button>
+      </div>
+    </header>
+  );
+}
