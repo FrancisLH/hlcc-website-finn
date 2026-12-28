@@ -71,10 +71,10 @@
 }
 
 /* Vietnamese stacks accents above capitals, so headings need more room. */
-:lang(vi) .title {
+.title:lang(vi) {
   line-height: 1.18;
 }
-:lang(vi) .text-hero {
+.text-hero:lang(vi) {
   line-height: 1.12;
 }
 
