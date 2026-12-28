@@ -6,15 +6,13 @@ export const site = {
   name: "Hanoi Lucky Chess Club",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 
-  // TODO(club): paste the real invite links. While a link is empty the button
-  // falls back to something that still works (see groupLinks below).
-  zaloGroupUrl: "",
-  facebookGroupUrl: "",
+  zaloGroupUrl: "https://zalo.me/g/owpzpk136",
+  facebookGroupUrl: "https://www.facebook.com/share/g/1C1m9d7TmJ/",
 
   venue: {
     name: "Horizon Coffee",
-    area: "Phùng Khoang, Hà Nội",
-    query: "Horizon Coffee - Relax & Working, Phùng Khoang, Hà Nội",
+    area: "Phùng Khoang, Hà Đông, Hà Nội",
+    mapUrl: "https://maps.app.goo.gl/aQdHKXbR5KqGRZ9v6",
   },
 
   hosts: [
@@ -22,9 +20,9 @@ export const site = {
       id: "francis",
       name: "Francis Lloyd Holland",
       email: "francislholland@gmail.com",
-      // TODO(club): international format without "+", e.g. "84901234567".
-      // The call, WhatsApp and Zalo buttons appear once this is filled in.
-      phone: "",
+      // International format without "+". Empty hides the call, WhatsApp and
+      // Zalo buttons.
+      phone: "84333009587",
     },
     {
       id: "hai",
@@ -35,19 +33,6 @@ export const site = {
   ],
 } as const;
 
-export const groupLinks = {
-  zalo:
-    site.zaloGroupUrl ||
-    `mailto:${site.hosts[0].email}?subject=${encodeURIComponent("Zalo group invite, please")}`,
-  facebook:
-    site.facebookGroupUrl ||
-    `https://www.facebook.com/search/groups/?q=${encodeURIComponent(site.name)}`,
-};
-
-const q = encodeURIComponent(site.venue.query);
-export const mapLinks = {
-  open: `https://www.google.com/maps/search/?api=1&query=${q}`,
-  directions: `https://www.google.com/maps/dir/?api=1&destination=${q}`,
-  embed: (lang: string) =>
-    `https://www.google.com/maps?q=${q}&z=16&hl=${lang}&output=embed`,
-};
+/** Google Maps embed pinned to the café, with labels in the page's language. */
+export const mapEmbedUrl = (lang: string) =>
+  `https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3725.1412136480885!2d105.78998237622996!3d20.986975789210604!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135ad0068fb4277%3A0x304c1a8711f2fe1a!2sHorizon%20Coffee%20-%20Ph%C3%B9ng%20Khoang!5e0!3m2!1s${lang}!2s!4v1767537636625!5m2!1s${lang}!2s`;

@@ -22,9 +22,3 @@ Other scripts: `npm run build`, `npm start`, `npm run lint`, `npm run typecheck`
 If the meeting hours change, also update the text in the dictionaries and `openingHoursSpecification` in `src/app/[lang]/page.tsx`. If the weekday changes, update `firstDay` in `src/app/[lang]/calendar.ics/route.ts` too. The clock, the upcoming list and the calendar hours follow `sessions.ts`.
 
 Set `NEXT_PUBLIC_SITE_URL` to the public address when building for production. It is used for share previews, the sitemap and `robots.txt`.
-
-## Before launch
-
-- Fill in the `TODO(club)` items in `src/lib/site.ts`. Until then the Zalo button opens an email to a host and the Facebook button opens a Facebook group search.
-- Replace the photos in `src/images/` with the originals. The current ones were cropped from screenshots.
-- Check the FAQ answers. The questions come from the old site; the answers were written from its other text.

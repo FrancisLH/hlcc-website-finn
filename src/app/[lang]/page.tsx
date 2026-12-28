@@ -2,19 +2,18 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import {
-  ArrowSquareOut,
   CalendarPlus,
   CaretDown,
   NavigationArrow,
 } from "@phosphor-icons/react/ssr";
 import { ChessClock } from "@/components/chess-clock";
+import { Gallery } from "@/components/gallery";
 import { GameBoard } from "@/components/game-board";
 import { GroupButtons } from "@/components/group-buttons";
 import { ComingUp, NextMeetup } from "@/components/upcoming";
-import clubTable from "@/images/club-table.jpg";
-import longTable from "@/images/long-table.jpg";
+import longTable from "@/images/long-table.webp";
 import { getDictionary, hasLocale } from "@/lib/i18n";
-import { mapLinks, site } from "@/lib/site";
+import { mapEmbedUrl, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   alternates: { languages: { en: "/en", vi: "/vi" } },
@@ -32,6 +31,10 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
     sport: "Chess",
     description: t.meta.description,
     url: `${site.url}/${lang}`,
+    telephone: `+${site.hosts[0].phone}`,
+    email: site.hosts[0].email,
+    sameAs: [site.facebookGroupUrl],
+    hasMap: site.venue.mapUrl,
     isAccessibleForFree: true,
     address: {
       "@type": "PostalAddress",
@@ -62,7 +65,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             <div>
               <NextMeetup lang={lang} t={t.hero} />
               <div className="btn-row mt-5">
-                <a href={mapLinks.directions} className="btn bg-ochre text-ink hover:bg-white">
+                <a href={site.venue.mapUrl} className="btn bg-ochre text-ink hover:bg-white">
                   <NavigationArrow size={20} weight="fill" aria-hidden />
                   {t.hero.directions}
                 </a>
@@ -77,15 +80,8 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         <div className="tile-band" />
       </section>
 
-      <section className="wrap grid items-end gap-8 py-14 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] lg:gap-12 lg:py-28">
-        <h2 className="title text-wrap">{t.photos.title}</h2>
-        <Image
-          src={clubTable}
-          alt={t.photos.table}
-          placeholder="blur"
-          sizes="(min-width: 1024px) 66vw, (min-width: 640px) 100vw, 150vw"
-          className="w-full rounded-md max-sm:mx-[calc(50%-50vw)] max-sm:aspect-4/3 max-sm:w-screen max-sm:max-w-none max-sm:rounded-none max-sm:object-cover max-sm:object-[41%_50%]"
-        />
+      <section className="py-14 sm:py-20 lg:py-28">
+        <Gallery t={t.photos} />
       </section>
 
       <section id="schedule" className="bg-white py-14 sm:py-20 lg:py-28">
@@ -112,20 +108,16 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
               <h3 className="font-display text-2xl leading-tight font-bold sm:text-3xl">{t.schedule.home}</h3>
               <p className="mt-3 max-w-[60ch]">{t.schedule.venue}</p>
               <iframe
-                src={mapLinks.embed(lang)}
+                src={mapEmbedUrl(lang)}
                 title={t.schedule.mapTitle}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 className="mt-6 min-h-80 w-full short:min-h-60 flex-1 rounded-md bg-celadon"
               />
-              <div className="btn-row mt-5">
-                <a href={mapLinks.directions} className="btn bg-shutter text-white hover:bg-shutter-deep">
+              <div className="mt-5">
+                <a href={site.venue.mapUrl} className="btn w-full sm:w-auto bg-shutter text-white hover:bg-shutter-deep">
                   <NavigationArrow size={20} weight="fill" aria-hidden />
                   {t.schedule.directions}
-                </a>
-                <a href={mapLinks.open} className="btn ring-1 ring-ink ring-inset hover:bg-ink hover:text-white">
-                  <ArrowSquareOut size={20} weight="bold" aria-hidden />
-                  {t.schedule.openMap}
                 </a>
               </div>
             </div>

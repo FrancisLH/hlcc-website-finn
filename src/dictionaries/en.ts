@@ -46,7 +46,19 @@ export const en = {
   },
   photos: {
     title: "That’s us every Friday & Sunday here in Hanoi",
-    table: "Two players smile across a chess board while other games go on behind them",
+    label: "Club photos",
+    previous: "Previous photo",
+    next: "Next photo",
+    alts: [
+      "Two players smile across a chess board while other games go on behind them",
+      "Adults and a child think over their games at two café tables",
+      "Club co-founder Francis and other members at a board by a green window",
+      "Several games side by side while a member looks on",
+      "A member watches a row of games in progress",
+      "Players at two small tables in a tiled corner of the café",
+      "A full table of players seen from above",
+      "Nine members line up for a group photo",
+    ],
   },
   schedule: {
     title: "Where & when we play",
@@ -66,7 +78,6 @@ export const en = {
     venue:
       "We meet at Horizon Coffee in Phung Khoang, a cozy, friendly place loved by locals and travelers. Great atmosphere, drinks, and plenty of space for chess.",
     mapTitle: "Map showing Horizon Coffee in Phung Khoang, Hanoi",
-    openMap: "Open in Maps",
     directions: "Get directions",
   },
   expect: {
@@ -82,7 +93,7 @@ export const en = {
         text: "We discuss fundamentals, theory, strategies, and tactics while learning and improving together. Many members also practice their English through chess, make new friends, and connect with people from different cultures and countries.",
       },
       {
-        title: "Bring nothing, pay nothing",
+        title: "No fees, no gear needed",
         text: "There are no membership or participation fees, and we have enough chess sets and clocks for everyone to play. We often gather for meals before or after our over-the-board games.",
       },
       {
@@ -96,39 +107,39 @@ export const en = {
     items: [
       {
         q: "How often does the club meet?",
-        a: "Twice a week: every Friday from 19:00 to 23:00 and every Sunday from 14:00 to 18:00.",
+        a: "We meet twice a week: every Friday evening from 19:00 to 23:00 and every Sunday afternoon from 14:00 to 18:00.",
       },
       {
         q: "Where do you play?",
-        a: "At Horizon Coffee in Phung Khoang, Hanoi. The map on this page has directions to the door.",
+        a: "We play at Horizon Coffee in Phung Khoang, Ha Dong, Hanoi, a cozy, friendly venue with plenty of space, good lighting, and great drinks.",
       },
       {
         q: "Is there a membership fee?",
-        a: "No. There are no membership or participation fees.",
+        a: "There are no dues or fees at all for participation and membership. Chess should be accessible. You pay only for your own drinks or snacks at the cafe.",
       },
       {
         q: "Can I bring my own chess set or clock?",
-        a: "Yes, you’re welcome to. You don’t have to, though: we have enough sets and clocks for everyone.",
+        a: "We have enough boards and clocks for everyone to play and you are welcome to bring your own as well.",
       },
       {
         q: "Do I need to register before coming?",
-        a: "No. Just walk in during a session, say hello, and we’ll find you a game.",
+        a: "No registration is needed. Just come, say “Hello”, take a seat, and enjoy some chess!",
       },
       {
         q: "Do you play casual or competitive chess?",
-        a: "Both. Most games are casual, and there are always experienced players around if you’re after a serious one.",
+        a: "Both! Some players enjoy relaxed friendly games, laughing, joking and talking smack, while others challenge each other in more serious matches and blitz sessions.",
       },
       {
         q: "Can kids or younger players join?",
-        a: "Yes. Children are warmly welcome to learn and play with us.",
+        a: "Younger players are welcome as we believe chess is a great way for kids to develop critical thinking and social skills.",
       },
       {
         q: "Do girls and women play chess with you?",
-        a: "Yes. Girls and women are welcome at every session, whether it’s your first game or your thousandth.",
+        a: "Among our best chess players are girls and women. We often offer a prize for the best female player at our chess tournaments.",
       },
       {
         q: "How can I get more information about the chess club and its meetings?",
-        a: "Join our Zalo or Facebook group for announcements, or write to one of the hosts from the contact page.",
+        a: "You can call Francis Lloyd Holland by Zalo and WhatsApp at +84 333 009 587 or email us at francislholland@gmail.com.",
       },
     ],
   },
@@ -140,7 +151,7 @@ export const en = {
   },
   contact: {
     title: "Contact us",
-    text: "We’d love to hear from you! Feel free to reach out for any inquiries, feedback, or to learn more about our chess club and events. You can contact us directly, and join our community on Zalo and Facebook.",
+    text: "We’d love to hear from you! Feel free to reach out for any inquiries, feedback, or to learn more about our chess club and events. You can contact us via email or phone, and join our community on Zalo and Facebook.",
     hosts: "Your hosts",
     role: "Co-founder",
     call: "Call",

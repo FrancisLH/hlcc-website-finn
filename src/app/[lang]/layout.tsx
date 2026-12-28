@@ -8,7 +8,7 @@ import "@fontsource/be-vietnam-pro/700.css";
 import "../globals.css";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import clubTable from "@/images/club-table.jpg";
+import share from "@/images/share.jpg";
 import { getDictionary, hasLocale, locales } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
       title: meta.title,
       description: meta.description,
       locale: lang === "vi" ? "vi_VN" : "en_GB",
-      images: [{ url: clubTable.src, width: clubTable.width, height: clubTable.height }],
+      images: [{ url: share.src, width: share.width, height: share.height }],
     },
     twitter: { card: "summary_large_image" },
   };

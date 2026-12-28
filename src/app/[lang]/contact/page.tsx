@@ -9,10 +9,10 @@ import {
   WhatsappLogo,
 } from "@phosphor-icons/react/ssr";
 import { GroupButtons } from "@/components/group-buttons";
-import francis from "@/images/francis.jpg";
-import hai from "@/images/hai.jpg";
+import francis from "@/images/francis.webp";
+import hai from "@/images/hai.webp";
 import { getDictionary, hasLocale } from "@/lib/i18n";
-import { mapLinks, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
 const portraits = { francis, hai };
 
@@ -49,7 +49,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
         <h2 className="title">{t.contact.hosts}</h2>
         <ul className="mt-10 grid gap-12 lg:grid-cols-2 lg:gap-16">
           {site.hosts.map((host) => (
-            <li key={host.id} className="flex flex-col gap-6 sm:flex-row sm:items-center">
+            <li key={host.id} className="flex flex-col gap-6 sm:flex-row sm:items-start">
               <Image
                 src={portraits[host.id]}
                 alt={`${t.contact.portrait} ${host.name}`}
@@ -94,7 +94,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
             <h2 className="title">{t.contact.visitTitle}</h2>
             <p className="mt-3 max-w-[60ch] text-lg">{t.contact.visit}</p>
           </div>
-          <a href={mapLinks.directions} className="btn w-full bg-shutter text-white hover:bg-shutter-deep sm:w-auto">
+          <a href={site.venue.mapUrl} className="btn w-full bg-shutter text-white hover:bg-shutter-deep sm:w-auto">
             <NavigationArrow size={20} weight="fill" aria-hidden />
             {t.schedule.directions}
           </a>
