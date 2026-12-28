@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { List, X } from "@phosphor-icons/react";
 import type { Dictionary } from "@/dictionaries/en";
-import type { Locale } from "@/lib/i18n";
+import { LOCALE_COOKIE, type Locale } from "@/lib/i18n";
 import { Logo } from "./logo";
 
 export function SiteHeader({ lang, t }: { lang: Locale; t: Dictionary["nav"] }) {
@@ -68,6 +68,9 @@ export function SiteHeader({ lang, t }: { lang: Locale; t: Dictionary["nav"] }) 
         <Link
           href={otherPath}
           hrefLang={other}
+          onClick={() => {
+            document.cookie = `${LOCALE_COOKIE}=${other}; path=/; max-age=31536000; samesite=lax`;
+          }}
           lang={other}
           className="flex min-h-11 items-center rounded-md px-3 font-semibold ring-1 ring-white/60 transition-colors ring-inset hover:bg-white hover:text-ink"
         >

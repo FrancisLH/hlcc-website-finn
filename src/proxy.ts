@@ -1,18 +1,23 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { hasLocale } from "@/lib/i18n";
+import { hasLocale, LOCALE_COOKIE } from "@/lib/i18n";
 
-/** Sends URLs without a language to /vi or /en based on the browser. */
+/**
+ * Sends URLs without a language to /vi or /en: the visitor's own earlier
+ * choice first, then the browser's languages, then English.
+ */
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   if (hasLocale(pathname.split("/")[1])) return;
 
+  const chosen = request.cookies.get(LOCALE_COOKIE)?.value ?? "";
   const preferred = (request.headers.get("accept-language") ?? "")
     .split(",")
     .map((entry) => entry.trim().slice(0, 2).toLowerCase())
     .find(hasLocale);
 
+  const lang = hasLocale(chosen) ? chosen : (preferred ?? "en");
   const url = request.nextUrl.clone();
-  url.pathname = `/${preferred ?? "en"}${pathname === "/" ? "" : pathname}`;
+  url.pathname = `/${lang}${pathname === "/" ? "" : pathname}`;
   return NextResponse.redirect(url);
 }
 
