@@ -98,6 +98,13 @@
   font-weight: 700;
 }
 
+/* Second-level headings stay in the text face so only titles speak in capitals. */
+@utility subhead {
+  font-size: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  line-height: 1.35;
+  font-weight: 600;
+}
+
 /* Vietnamese stacks accents above capitals, so headings need more room. */
 .title:lang(vi) {
   line-height: 1.25;

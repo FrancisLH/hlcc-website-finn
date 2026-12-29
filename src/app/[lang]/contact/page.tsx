@@ -35,10 +35,10 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
   return (
     <>
       <section className="bg-shutter-deep text-white">
-        <div className="wrap grid items-end gap-x-24 gap-y-10 pt-10 pb-20 lg:grid-cols-2 lg:pt-16 lg:pb-28">
+        <div className="wrap pt-10 pb-20 lg:pt-16 lg:pb-28">
           <h1 className="font-display text-hero font-extrabold text-ochre">{t.contact.title}</h1>
-          <div>
-            <p className="mb-10 max-w-[52ch] text-lg leading-relaxed">{t.contact.text}</p>
+          <div className="mt-8 space-y-10 lg:mt-10">
+            <p className="max-w-[56ch] text-lg leading-relaxed">{t.contact.text}</p>
             <GroupButtons t={t.join} />
           </div>
         </div>
@@ -57,7 +57,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
                 className="size-44 shrink-0 rounded-full sm:size-48"
               />
               <div className="min-w-0">
-                <h3 className="font-display text-3xl leading-tight font-bold">{host.name}</h3>
+                <h3 className="subhead">{host.name}</h3>
                 <p className="text-ink-soft">{t.contact.role}</p>
                 <a
                   href={`mailto:${host.email}`}

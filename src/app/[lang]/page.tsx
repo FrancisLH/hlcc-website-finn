@@ -89,14 +89,12 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           <h2 className="title">{t.schedule.title}</h2>
           <p className="mt-5 text-lg sm:text-xl">{t.schedule.walkIn}</p>
 
-          <div className="mt-12 grid items-center gap-x-24 gap-y-14 lg:mt-16 lg:grid-cols-2">
-            <ChessClock t={t.schedule} />
+          <ChessClock t={t.schedule} />
+
+          <div className="mt-20 grid gap-x-24 gap-y-10 lg:mt-32 lg:grid-cols-2">
             <div>
-              <h3 className="font-display text-2xl leading-tight font-bold sm:text-3xl">{t.schedule.comingUp}</h3>
-              <div className="mt-4">
-                <ComingUp lang={lang} />
-              </div>
-              <p className="mt-6 max-w-[52ch] text-ink-soft">{t.schedule.tet}</p>
+              <h3 className="subhead">{t.schedule.comingUp}</h3>
+              <p className="mt-4 max-w-[44ch] leading-relaxed text-ink-soft">{t.schedule.tet}</p>
               <a
                 href={`/${lang}/calendar.ics`}
                 className="btn mt-8 ring-1 ring-ink ring-inset hover:bg-ink hover:text-white"
@@ -105,79 +103,84 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
                 {t.schedule.calendar}
               </a>
             </div>
-          </div>
-
-          <div className="mt-20 grid items-center gap-x-24 gap-y-12 lg:mt-32 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
-            <div>
-              <h3 className="font-display text-2xl leading-tight font-bold sm:text-3xl">{t.schedule.home}</h3>
-              <p className="mt-5 max-w-[52ch] leading-relaxed">{t.schedule.venue}</p>
-              <a
-                href={site.venue.mapUrl}
-                className="btn mt-8 w-full bg-shutter text-white hover:bg-shutter-deep sm:w-auto"
-              >
-                <NavigationArrow size={20} weight="fill" aria-hidden />
-                {t.schedule.directions}
-              </a>
+            <div className="lg:-mt-4">
+              <ComingUp lang={lang} />
             </div>
-            <iframe
-              src={mapEmbedUrl(lang)}
-              title={t.schedule.mapTitle}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="h-80 w-full rounded-md bg-celadon lg:h-112 short:h-60"
-            />
           </div>
         </div>
       </section>
 
-      <section id="expect" className="wrap section-y grid gap-x-12 gap-y-12 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-x-24">
-        <div className="md:sticky md:top-28 md:self-start short:static">
-          <h2 className="title">{t.expect.title}</h2>
-          <Image
-            src={longTable}
-            alt={t.expect.photo}
-            placeholder="blur"
-            sizes="(min-width: 768px) 40vw, 100vw"
-            className="mt-10 w-full rounded-md sm:max-md:max-w-106"
+      <section className="bg-white pb-[clamp(5rem,3.25rem+6.5vw,9.5rem)]">
+        <div className="wrap">
+          <h2 className="title">{t.schedule.home}</h2>
+          <div className="mt-6 flex flex-col items-start justify-between gap-x-24 gap-y-8 lg:flex-row lg:items-end">
+            <p className="max-w-[58ch] text-lg leading-relaxed">{t.schedule.venue}</p>
+            <a
+              href={site.venue.mapUrl}
+              className="btn w-full shrink-0 bg-shutter text-white hover:bg-shutter-deep sm:w-auto"
+            >
+              <NavigationArrow size={20} weight="fill" aria-hidden />
+              {t.schedule.directions}
+            </a>
+          </div>
+          <iframe
+            src={mapEmbedUrl(lang)}
+            title={t.schedule.mapTitle}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="mt-12 h-88 w-full rounded-md bg-celadon lg:mt-16 lg:h-120 short:h-60"
           />
         </div>
-        <div className="space-y-12 lg:space-y-16 lg:pt-2">
+      </section>
+
+      <section id="expect" className="wrap section-y">
+        <h2 className="title">{t.expect.title}</h2>
+        <Image
+          src={longTable}
+          alt={t.expect.photo}
+          placeholder="blur"
+          sizes="(min-width: 1280px) 72rem, 100vw"
+          className="mt-10 aspect-4/3 w-full rounded-md object-cover object-[50%_62%] sm:aspect-video lg:mt-14 lg:aspect-2/1"
+        />
+        <div className="mt-14 grid gap-x-24 gap-y-14 md:grid-cols-2 lg:mt-24 lg:gap-y-20">
           {t.expect.items.map((item) => (
             <section key={item.title}>
-              <h3 className="font-display text-2xl leading-tight font-bold text-shutter sm:text-3xl">{item.title}</h3>
-              <p className="mt-4 max-w-[60ch] text-lg leading-relaxed">{item.text}</p>
+              <h3 className="subhead">{item.title}</h3>
+              <p className="mt-4 max-w-[56ch] leading-relaxed text-ink-soft">{item.text}</p>
             </section>
           ))}
         </div>
       </section>
 
       <section id="faq" className="section-y bg-white">
-        <div className="wrap grid gap-x-24 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-          <h2 className="title">{t.faq.title}</h2>
-          <div className="lg:-mt-3">
-            {t.faq.items.map((item) => (
-              <details key={item.q} className="faq group border-ink/15 not-first:border-t">
-                <summary className="flex min-h-18 list-none items-center justify-between gap-6 py-5 text-lg leading-snug font-semibold underline-offset-4 hover:underline [&::-webkit-details-marker]:hidden">
-                  {item.q}
-                  <CaretDown
-                    size={20}
-                    weight="bold"
-                    aria-hidden
-                    className="shrink-0 transition-transform duration-200 group-open:rotate-180"
-                  />
-                </summary>
-                <p className="max-w-[65ch] pr-8 pb-7 leading-relaxed">{item.a}</p>
-              </details>
-            ))}
+        <div className="wrap">
+          <div className="mx-auto max-w-3xl">
+            <h2 className="title">{t.faq.title}</h2>
+            <div className="mt-8 lg:mt-12">
+              {t.faq.items.map((item) => (
+                <details key={item.q} className="faq group border-ink/15 not-first:border-t">
+                  <summary className="flex min-h-18 list-none items-center justify-between gap-6 py-6 text-lg leading-snug font-medium underline-offset-4 hover:underline [&::-webkit-details-marker]:hidden">
+                    {item.q}
+                    <CaretDown
+                      size={20}
+                      weight="bold"
+                      aria-hidden
+                      className="shrink-0 transition-transform duration-200 group-open:rotate-180"
+                    />
+                  </summary>
+                  <p className="max-w-[62ch] pr-8 pb-8 leading-relaxed text-ink-soft">{item.a}</p>
+                </details>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
       <section className="section-y bg-shutter-deep text-white">
-        <div className="wrap grid items-end gap-x-24 gap-y-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+        <div className="wrap">
           <h2 className="font-display text-hero font-extrabold text-ochre">{t.join.title}</h2>
-          <div>
-            <p className="mb-10 max-w-[46ch] text-lg leading-relaxed">{t.join.text}</p>
+          <div className="mt-8 space-y-10 lg:mt-10">
+            <p className="max-w-[46ch] text-lg leading-relaxed">{t.join.text}</p>
             <GroupButtons t={t.join} />
           </div>
         </div>

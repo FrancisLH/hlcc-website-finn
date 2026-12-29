@@ -56,11 +56,11 @@ export function NextMeetup({ lang, t }: { lang: Locale; t: Dictionary["hero"] })
 export function ComingUp({ lang }: { lang: Locale }) {
   const state = useUpcoming(4);
   return (
-    <ul className="min-h-58 divide-y divide-celadon">
+    <ul className="min-h-72 divide-y divide-celadon">
       {state?.sessions.map((s) => (
-        <li key={s.start.toISOString()} className="flex justify-between gap-4 py-4">
+        <li key={s.start.toISOString()} className="flex justify-between gap-4 py-5 sm:text-lg">
           <time dateTime={s.start.toISOString()}>{format(lang, s.start, day)}</time>
-          <span className="tabular-nums">
+          <span className="whitespace-nowrap tabular-nums">
             {format(lang, s.start, time)} – {format(lang, s.end, time)}
           </span>
         </li>

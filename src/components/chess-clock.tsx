@@ -15,8 +15,8 @@ function Dial({ start, end, dark }: { start: number; end: number; dark: boolean 
   const hand = dark ? "stroke-white" : "stroke-ink";
 
   return (
-    <svg viewBox="0 0 100 100" aria-hidden="true" className="w-full max-w-56">
-      <circle cx="50" cy="50" r="48" className={dark ? "fill-shutter-deep" : "fill-white"} />
+    <svg viewBox="0 0 100 100" aria-hidden="true" className="w-32 max-[22.5rem]:w-24 shrink-0 sm:w-44 lg:w-52">
+      <circle cx="50" cy="50" r="48" className={dark ? "fill-shutter-deep" : "fill-celadon"} />
       <path d={`M50 50L${x1} ${y1}A36 36 0 0 1 ${x2} ${y2}z`} className="fill-ochre" />
       {Array.from({ length: 12 }, (_, h) => {
         const [ax, ay] = point(h, 44);
@@ -30,28 +30,22 @@ function Dial({ start, end, dark }: { start: number; end: number; dark: boolean 
   );
 }
 
-/** The two weekly sessions as the two faces of a chess clock. */
+/** The two weekly sessions as the two dials of a chess clock. */
 export function ChessClock({ t }: { t: Dictionary["schedule"] }) {
   return (
-    <div className="@container">
-      <div className="grid grid-cols-2 grid-rows-[auto_auto_auto_1fr] overflow-hidden rounded-xl">
-        {weekly.map((s) => {
-          const dark = s.id === "friday";
-          return (
-            <section
-              key={s.id}
-              className={`row-span-4 grid grid-rows-subgrid px-[4vw] py-8 sm:p-10 ${dark ? "bg-shutter text-white" : "bg-ochre"}`}
-            >
-              <Dial start={s.start} end={s.end} dark={dark} />
-                <h3 className="mt-8 self-end font-display text-[clamp(1.125rem,5.2cqi,1.875rem)] leading-tight font-bold">{t[s.id].name}</h3>
-                <p className="text-[clamp(0.9375rem,4.6vw,1.25rem)] font-semibold whitespace-nowrap tabular-nums">
-                  {clock(s.start)} – {clock(s.end)}
-                </p>
-                <p className="mt-4 max-w-[32ch] leading-normal">{t[s.id].text}</p>
-            </section>
-          );
-        })}
-      </div>
+    <div className="mt-14 grid gap-x-24 gap-y-14 lg:mt-20 lg:grid-cols-2">
+      {weekly.map((s) => (
+        <section key={s.id} className="flex items-center gap-6 sm:gap-10">
+          <Dial start={s.start} end={s.end} dark={s.id === "friday"} />
+          <div>
+            <h3 className="subhead">{t[s.id].name}</h3>
+            <p className="mt-1 font-display text-[clamp(1.5rem,1.2rem+1.4vw,2.25rem)] leading-tight font-bold whitespace-nowrap tabular-nums">
+              {clock(s.start)} – {clock(s.end)}
+            </p>
+            <p className="mt-3 max-w-[30ch] leading-relaxed text-ink-soft">{t[s.id].text}</p>
+          </div>
+        </section>
+      ))}
     </div>
   );
 }
