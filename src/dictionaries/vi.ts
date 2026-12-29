@@ -47,7 +47,7 @@ export const vi: Dictionary = {
     mate: "chiếu hết",
   },
   photos: {
-    title: "Đây là chúng tôi mỗi thứ Sáu & Chủ nhật tại Hà Nội",
+    title: "Đây là chúng tôi mỗi thứ\u00a0Sáu & Chủ\u00a0nhật tại Hà Nội",
     label: "Ảnh câu lạc bộ",
     previous: "Ảnh trước",
     next: "Ảnh tiếp theo",
@@ -146,7 +146,7 @@ export const vi: Dictionary = {
     ],
   },
   join: {
-    title: "Sẵn sàng tham gia chưa?",
+    title: "Sẵn sàng tham\u00a0gia chưa?",
     text: "Dù bạn là người chơi kỳ cựu hay mới bắt đầu, Hanoi Lucky Chess Club luôn chào đón bạn. Đến vì những ván cờ, ở lại vì cộng đồng!",
     zalo: "Tham gia nhóm Zalo",
     facebook: "Tham gia nhóm Facebook",

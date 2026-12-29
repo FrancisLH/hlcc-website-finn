@@ -35,21 +35,21 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
   return (
     <>
       <section className="bg-shutter-deep text-white">
-        <div className="wrap grid items-end gap-x-16 gap-y-6 pt-8 pb-14 lg:grid-cols-2 lg:pt-12 lg:pb-20">
+        <div className="wrap grid items-end gap-x-24 gap-y-10 pt-10 pb-20 lg:grid-cols-2 lg:pt-16 lg:pb-28">
           <h1 className="font-display text-hero font-extrabold text-ochre">{t.contact.title}</h1>
           <div>
-            <p className="mb-6 max-w-[58ch] text-lg">{t.contact.text}</p>
+            <p className="mb-10 max-w-[52ch] text-lg leading-relaxed">{t.contact.text}</p>
             <GroupButtons t={t.join} />
           </div>
         </div>
         <div className="tile-band" />
       </section>
 
-      <section className="wrap py-14 sm:py-20 lg:py-28">
+      <section className="wrap section-y">
         <h2 className="title">{t.contact.hosts}</h2>
-        <ul className="mt-10 grid gap-12 lg:grid-cols-2 lg:gap-16">
+        <ul className="mt-12 grid gap-16 lg:mt-16 lg:grid-cols-2 lg:gap-24">
           {site.hosts.map((host) => (
-            <li key={host.id} className="flex flex-col gap-6 sm:flex-row sm:items-start">
+            <li key={host.id} className="flex flex-col gap-8 sm:flex-row sm:items-start">
               <Image
                 src={portraits[host.id]}
                 alt={`${t.contact.portrait} ${host.name}`}
@@ -67,7 +67,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
                   {host.email}
                 </a>
                 {host.phone && (
-                  <div className="btn-row mt-2">
+                  <div className="btn-row mt-5">
                     <a href={`tel:+${host.phone}`} className="btn bg-shutter text-white hover:bg-shutter-deep">
                       <Phone size={20} weight="fill" aria-hidden />
                       {t.contact.call}
@@ -88,11 +88,11 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
         </ul>
       </section>
 
-      <section className="bg-celadon py-14 sm:py-16">
-        <div className="wrap flex flex-wrap items-center justify-between gap-x-16 gap-y-6">
+      <section className="bg-celadon py-20 lg:py-28">
+        <div className="wrap flex flex-wrap items-center justify-between gap-x-16 gap-y-10">
           <div>
             <h2 className="title">{t.contact.visitTitle}</h2>
-            <p className="mt-3 max-w-[60ch] text-lg">{t.contact.visit}</p>
+            <p className="mt-5 max-w-[60ch] text-lg">{t.contact.visit}</p>
           </div>
           <a href={site.venue.mapUrl} className="btn w-full bg-shutter text-white hover:bg-shutter-deep sm:w-auto">
             <NavigationArrow size={20} weight="fill" aria-hidden />

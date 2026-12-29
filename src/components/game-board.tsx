@@ -126,7 +126,7 @@ export function GameBoard({ t }: { t: Dictionary["board"] }) {
         })}
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-3">
+      <div className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-3">
         <button
           type="button"
           onClick={togglePlay}
@@ -151,11 +151,11 @@ export function GameBoard({ t }: { t: Dictionary["board"] }) {
         </p>
       </div>
 
-      <figcaption className="mt-4">
+      <figcaption className="mt-8">
         <p className="font-display text-2xl leading-tight font-bold text-ochre">
           <q className="[quotes:none]">{t.quote}</q> {t.author}
         </p>
-        <p className="mt-1 max-w-[52ch]">{t.story}</p>
+        <p className="mt-3 max-w-[48ch]">{t.story}</p>
       </figcaption>
     </figure>
   );

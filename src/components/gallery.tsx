@@ -51,7 +51,7 @@ export function Gallery({ t }: { t: Dictionary["photos"] }) {
         ref={strip}
         tabIndex={0}
         aria-label={t.label}
-        className="gallery mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth motion-reduce:scroll-auto sm:gap-5"
+        className="gallery mt-10 flex lg:mt-14 snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth motion-reduce:scroll-auto sm:gap-8"
       >
         {photos.map((photo, i) => (
           <li key={photo.src} className="w-[86vw] shrink-0 snap-start sm:w-[min(60vw,44rem)] short:w-[50vw]">

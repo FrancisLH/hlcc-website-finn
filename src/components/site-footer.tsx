@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 export function SiteFooter({ t }: { t: Dictionary["footer"] }) {
   return (
     <footer className="border-t border-white/15 bg-shutter-deep text-plaster">
-      <div className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-6">
+      <div className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-4 py-10">
         <p>
           © {site.name}. {t.rights}.
         </p>

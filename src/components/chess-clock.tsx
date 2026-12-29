@@ -40,14 +40,14 @@ export function ChessClock({ t }: { t: Dictionary["schedule"] }) {
           return (
             <section
               key={s.id}
-              className={`row-span-4 grid grid-rows-subgrid px-[4vw] py-5 sm:p-8 ${dark ? "bg-shutter text-white" : "bg-ochre"}`}
+              className={`row-span-4 grid grid-rows-subgrid px-[4vw] py-8 sm:p-10 ${dark ? "bg-shutter text-white" : "bg-ochre"}`}
             >
               <Dial start={s.start} end={s.end} dark={dark} />
-                <h3 className="mt-5 self-end font-display text-[clamp(1.125rem,5.2cqi,1.875rem)] leading-tight font-bold">{t[s.id].name}</h3>
+                <h3 className="mt-8 self-end font-display text-[clamp(1.125rem,5.2cqi,1.875rem)] leading-tight font-bold">{t[s.id].name}</h3>
                 <p className="text-[clamp(0.9375rem,4.6vw,1.25rem)] font-semibold whitespace-nowrap tabular-nums">
                   {clock(s.start)} – {clock(s.end)}
                 </p>
-                <p className="mt-2 max-w-[32ch] leading-normal">{t[s.id].text}</p>
+                <p className="mt-4 max-w-[32ch] leading-normal">{t[s.id].text}</p>
             </section>
           );
         })}

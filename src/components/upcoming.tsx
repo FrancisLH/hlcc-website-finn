@@ -42,7 +42,7 @@ export function NextMeetup({ lang, t }: { lang: Locale; t: Dictionary["hero"] })
   return (
     <p className="text-lg leading-snug">
       {live ? t.now : t.next}
-      <strong className="block font-display text-[clamp(1.375rem,7.4vw,1.875rem)] leading-tight font-bold lg:text-4xl">
+      <strong className="mt-2 block font-display text-[clamp(1.375rem,7.4vw,1.875rem)] leading-tight font-bold lg:text-4xl">
         {!next
           ? t.fallback
           : live
@@ -56,9 +56,9 @@ export function NextMeetup({ lang, t }: { lang: Locale; t: Dictionary["hero"] })
 export function ComingUp({ lang }: { lang: Locale }) {
   const state = useUpcoming(4);
   return (
-    <ul className="min-h-40 divide-y divide-celadon">
+    <ul className="min-h-58 divide-y divide-celadon">
       {state?.sessions.map((s) => (
-        <li key={s.start.toISOString()} className="flex justify-between gap-4 py-2">
+        <li key={s.start.toISOString()} className="flex justify-between gap-4 py-4">
           <time dateTime={s.start.toISOString()}>{format(lang, s.start, day)}</time>
           <span className="tabular-nums">
             {format(lang, s.start, time)} – {format(lang, s.end, time)}
